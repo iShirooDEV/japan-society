@@ -12,9 +12,9 @@ module.exports = async function handler(req, res) {
       client_id: need('DISCORD_CLIENT_ID'),
       redirect_uri: siteUrl() + '/api/callback',
       response_type: 'code',
-      scope: next === 'dashboard' ? 'identify guilds' : 'identify',
+      scope: (next === 'dashboard' || next === 'nino') ? 'identify guilds' : 'identify',
       state: state,
-      prompt: next === 'dashboard' ? 'consent' : 'none',
+      prompt: (next === 'dashboard' || next === 'nino') ? 'consent' : 'none',
     });
     redirect(res, 'https://discord.com/oauth2/authorize?' + params.toString());
   } catch (err) {
