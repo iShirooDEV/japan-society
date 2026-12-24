@@ -7,7 +7,7 @@ const {
 module.exports = async function handler(req, res) {
   const cookies = parseCookies(req);
   const next = Object.prototype.hasOwnProperty.call(NEXT_TARGETS, cookies[NEXT_COOKIE]) ? cookies[NEXT_COOKIE] : '';
-  const FAIL_TARGETS = { admin: '/admin.html?login=error', verify: '/verify.html?login=error', dashboard: '/dashboard.html?login=error' };
+  const FAIL_TARGETS = { admin: '/admin.html?login=error', verify: '/verify.html?login=error', dashboard: '/dashboard.html?login=error', nino: '/nino.html?login=error' };
   const fail = function () { redirect(res, FAIL_TARGETS[next] || '/?login=error#tickets'); };
   try {
     const query = req.query || {};
@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
       avatar: me.avatar || null,
       exp: Date.now() + SESSION_DAYS * 24 * 3600 * 1000,
     };
-    if (next === 'dashboard') {
+    if (next === 'dashboard' || next === 'nino') {
       const guildsResponse = await fetch('https://discord.com/api/users/@me/guilds', {
         headers: { Authorization: 'Bearer ' + token.access_token },
       });
