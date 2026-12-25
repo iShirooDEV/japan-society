@@ -212,7 +212,35 @@ dl.defs dd{color:#2c2723}
 }
 @media (max-width:560px){.portraits{grid-template-columns:1fr 1fr;gap:12px}.soon article{grid-template-columns:96px 1fr}.person{grid-template-columns:56px 1fr}.seal{width:52px;height:52px;font-size:1.5rem}.ft .cols{grid-template-columns:1fr}}
 </style>
-</head>
+<style>
+:root{--paper:#f1eee7;--paper2:#e8e4da;--red:#c0162b}
+body::before{display:none}
+.hero{grid-template-rows:1fr auto;min-height:100svh}
+.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,6,.9),rgba(8,6,6,.55) 45%,rgba(8,6,6,.1)),linear-gradient(0deg,rgba(8,6,6,.85),transparent 40%)}
+.hero-in{z-index:2;align-self:end;padding-bottom:64px;max-width:var(--max);margin:0 auto}
+.hero h1{font-size:clamp(3.4rem,10vw,8.5rem)}
+.hero .eyebrow,.lead{color:#eee7da}
+.vert{text-shadow:0 1px 12px #000}
+.dc{position:relative;z-index:2;background:var(--red);color:#fff}
+.dc .wrap{display:flex;align-items:center;gap:18px;padding-block:18px;flex-wrap:wrap}
+.dc img{width:52px;height:52px;border-radius:14px}
+.dc b{display:block;font:800 1.25rem var(--serif)}.dc span{font-size:.9rem}
+.dc .btn{margin-left:auto;background:#fff;color:#14110f;border-color:#fff}
+.about{grid-template-columns:5fr 7fr}
+.ph{position:sticky;top:96px;aspect-ratio:3/4;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+#bots{background:#0c0b0b;color:#f4efe6;border:0}
+#bots .sub,#bots .eyebrow,#bots .pc .role{color:#b5ab9b}
+.portraits{gap:4px}
+.pc{display:flex;flex-direction:column;background:#161313}
+.pc figure{aspect-ratio:2/3}
+.pc h3,.pc .role{padding-inline:18px}
+.pc .row{margin:auto 18px 0;padding-block:16px;border-color:#2f2928;flex-wrap:wrap}
+#bots .badge.on{color:#58c487}
+.cred{margin-top:40px;font-size:.78rem}.ft .cred a{display:inline;text-decoration:underline;color:inherit}
+@media(max-width:980px){.about{grid-template-columns:1fr}.ph{position:static;aspect-ratio:4/3}}
+@media(max-width:560px){.dc .btn{margin:0}.pc h3{font-size:1.15rem}.pc h3,.pc .role{padding-inline:12px}.pc .row{margin-inline:12px}}
+</style></head>
 <body>
 
 <header class="hd" id="hd">
@@ -231,38 +259,21 @@ dl.defs dd{color:#2c2723}
 
 <main>
 <section class="hero" id="inicio">
-  <svg class="fuji" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="840" cy="206" r="138" fill="#b5121b"/>
-    <path d="M0 352 C110 344 196 360 296 336 S462 312 556 276 L626 188 C646 166 668 154 690 146 L714 140 L738 148 C762 156 780 170 800 194 L888 282 C968 316 1050 334 1138 340 L1200 344 L1200 430 L0 430 Z" fill="#0c0b0b"/>
-    <g fill="none" stroke="#f4efe6" stroke-linecap="round" stroke-linejoin="round">
-      <path stroke-width="1.5" d="M0 352 C110 344 196 360 296 336 S462 312 556 276 L626 188 C646 166 668 154 690 146 L714 140 L738 148 C762 156 780 170 800 194 L888 282 C968 316 1050 334 1138 340 L1200 344"/>
-      <path stroke-width="1.2" d="M626 188 C650 204 668 190 690 210 C706 196 724 214 742 198 C760 212 784 200 800 194"/>
-      <path stroke-width=".9" stroke-opacity=".55" d="M668 230 L640 290 M700 214 L690 300 M740 216 L752 296 M770 238 L806 300"/>
-      
-    </g>
-  </svg>
+  <img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chureito_Pagoda_and_Mount_Fuji_20241022.jpg?width=1920" alt="Pagoda Chureito con el monte Fuji al fondo, Japón" fetchpriority="high">
   <div class="vert" aria-hidden="true">日本のボット</div>
   <div class="wrap hero-in">
     <p class="eyebrow mono rv">Comunidad de Discord · Bots</p>
     <h1 class="rv">JAPAN<small>Society<sup>™</sup></small></h1>
     <p class="lead rv">Creamos bots de Discord. Algunos los puede invitar cualquiera; otros los hacemos a medida para una sola comunidad, de Discord o de Minecraft.</p>
     <div class="cta rv">
-      <a class="btn" href="https://discord.gg/PUWcrVAjgJ" target="_blank" rel="noopener">Unirse al Discord</a>
-      <a class="btn ghost" href="#bots">Ver los bots</a>
+      <a class="btn" href="#bots">Ver los bots</a>
     </div>
   </div>
-  <div class="facts">
-    <dl class="wrap">
-      <div><dt>Dueño</dt><dd>iShiroo_</dd></div>
-      <div><dt>Bots públicos</dt><dd><b data-n="6" style="font-weight:inherit">0</b></dd></div>
-      <div><dt>Plataformas</dt><dd>Discord · Minecraft</dd></div>
-    </dl>
-  </div>
+  <div class="dc"><div class="wrap"><img id="dc-ic" alt="" hidden><div><b>JAPAN Society™</b><span id="dc-n">Servidor de Discord</span></div><a class="btn" href="https://discord.gg/PUWcrVAjgJ" target="_blank" rel="noopener">Unirse al servidor</a></div></div>
 </section>
 
 <section class="sec" id="nosotros">
-  <div class="wrap about">
-    <div class="rv">
+  <div class="wrap about"><figure class="ph rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chureito_Pagoda,_Fujiyoshida_(33872654900).jpg?width=900" alt="Pagoda Chureito en Fujiyoshida" loading="lazy"></figure><div><div class="rv">
       <p class="eyebrow">Nosotros</p>
       <h2 class="big">Hacemos bots de Discord. Algunos son de todos, otros de <em>una sola comunidad.</em></h2>
       <p class="sub">JAPAN Society™ es el servidor donde se crean, se prueban y se les da soporte. Si necesitas uno para tu servidor, cuéntanos la idea.</p>
@@ -273,10 +284,7 @@ dl.defs dd{color:#2c2723}
       <div><dt>Seguridad</dt><dd>Anti-raid y automod.</dd></div>
       <div><dt>Configuración</dt><dd>De servidores de Discord y de Minecraft.</dd></div>
       <div><dt>Soporte</dt><dd>Con tickets, desde la web o desde el propio Discord.</dd></div>
-    </dl>
-  </div>
-</section>
-
+    </dl></div></div></section>
 <section class="sec alt" id="bots">
   <div class="wrap">
     <div class="head rv">
@@ -404,7 +412,7 @@ dl.defs dd{color:#2c2723}
       <div><h4>Paneles</h4><a href="/dashboard.html">Bot oficial</a><a href="/nino.html">Nino Nakano</a></div>
       <div><h4>Dueño</h4><a href="https://ishiroo.vercel.app/" target="_blank" rel="noopener">iShiroo_</a></div>
     </div>
-    <div class="end"><span>© JAPAN Society™</span><span>日本</span></div>
+    <p class="cred">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_20241022.jpg">Supanut Arunoprayote, CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Chureito_Pagoda,_Fujiyoshida_(33872654900).jpg">Olivier Bruchez, CC BY-SA 2.0</a> (recortadas), vía Wikimedia Commons.</p><div class="end"><span>© JAPAN Society™</span><span>日本</span></div>
   </div>
 </footer>
 
@@ -646,5 +654,10 @@ dl.defs dd{color:#2c2723}
   }).catch(unavailable);
 })();
 </script>
-</body>
+<script>
+fetch('https://discord.com/api/v9/invites/PUWcrVAjgJ?with_counts=true').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(d.approximate_member_count)document.getElementById('dc-n').textContent=d.approximate_member_count+' miembros · '+d.approximate_presence_count+' en línea';
+  var g=d.guild,i=document.getElementById('dc-ic');if(g&&g.icon){i.src='https://cdn.discordapp.com/icons/'+g.id+'/'+g.icon+'.png?size=128';i.hidden=false}
+}).catch(function(){});
+</script></body>
 </html>
